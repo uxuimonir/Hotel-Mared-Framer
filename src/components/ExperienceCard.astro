@@ -3,7 +3,7 @@ const { exp } = Astro.props;
 ---
 <div class="exp-card">
   <div class="card exp-img">
-    <img src={exp.image} alt={exp.title} loading="lazy" />
+    <distort-image src={exp.image} alt={exp.title} strength="1" zoom="1"></distort-image>
   </div>
   <p class="offer-tag">{exp.category}</p>
   <p class="heading-m" style="margin-top:6px;">{exp.title}</p>

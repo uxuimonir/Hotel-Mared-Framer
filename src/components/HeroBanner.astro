@@ -2,7 +2,7 @@
 const { image, alt, label, title, text } = Astro.props;
 ---
 <section class="hero-banner dark-section">
-  <img class="hb-img" src={image} alt={alt} />
+  <distort-image class="hb-img" src={image} alt={alt} strength="1" zoom="1" eager></distort-image>
   <div class="hb-shade"></div>
   <div class="hb-overlay wrap">
     <p class="tag"><span class="star">★</span> {label}</p>

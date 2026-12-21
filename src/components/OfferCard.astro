@@ -3,7 +3,7 @@ const { offer } = Astro.props;
 ---
 <a href={`/offers/${offer.slug}`} class="offer-card">
   <div class="card offer-img">
-    <img src={offer.image} alt={offer.title} loading="lazy" />
+    <distort-image src={offer.image} alt={offer.title} strength="1" zoom="1"></distort-image>
   </div>
   <div>
     <p class="offer-tag">{offer.tag}</p>
