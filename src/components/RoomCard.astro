@@ -1,0 +1,11 @@
+---
+const { room } = Astro.props;
+---
+<a href={`/rooms/${room.slug}`} class="card room-card">
+  <span class="room-tag">{room.category}</span>
+  <img src={room.image} alt={`${room.name} interior`} loading="lazy" />
+  <div class="room-info">
+    <p class="name">{room.name}</p>
+    <p class="meta">{room.size} · from €{room.price}/night</p>
+  </div>
+</a>

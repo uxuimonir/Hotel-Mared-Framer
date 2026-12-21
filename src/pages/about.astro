@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroBanner from "../components/HeroBanner.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { img } from "../data/img.js";
+---
+<Layout title="About" description="A merchant's house from 1897, a hotel since 2009.">
+  <HeroBanner
+    image={img("photo-1631049307264-da0ec9d70304", 2400, 1600)}
+    alt="Hotel Mareld lobby"
+    label="Our story"
+    title="About."
+    text="A merchant's house from 1897, a hotel since 2009"
+  />
+
+  <section class="section tight">
+    <div class="wrap about-grid">
+      <div></div>
+      <div>
+        <p class="tag"><span class="star">★</span> The house</p>
+        <p class="heading-l" style="margin-top:16px;">We kept the tiles, the oak stairs and the thick stone walls. Everything else we made quieter.</p>
+        <p class="small" style="margin-top:16px;">Thirty-four rooms, one restaurant and a small team who know the city well. No conference halls, no loud lobby, just good sleep and honest food.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> In numbers</p><p class="small">Since 1897</p></div>
+      <div class="row-link"><span class="num">1897</span><span class="title">Townhouse built</span><span class="text">Restored stone by stone in 2008.</span></div>
+      <div class="row-link"><span class="num">2009</span><span class="title">Opened as a hotel</span><span class="text">Still run by the same family.</span></div>
+      <div class="row-link"><span class="num">34</span><span class="title">Rooms & suites</span><span class="text">Small on purpose, so we know you.</span></div>
+      <div class="row-link"><span class="num">42</span><span class="title">People on our team</span><span class="text">Most of them born in Lisbon.</span></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap pair-grid">
+      <img src={img("photo-1616671276441-2f2c277b8bf9", 2000, 1500)} alt="Sal Restaurant interior" />
+      <img src={img("photo-1771995356602-6548d587af25", 2000, 1500)} alt="Vidro Wine Bar interior" />
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> How we host</p><p class="small">04 promises</p></div>
+      <div class="row-link"><span class="num">[01]</span><span class="title">Quiet first</span><span class="text">Thick walls, double glazing, no hallway music.</span></div>
+      <div class="row-link"><span class="num">[02]</span><span class="title">Local by default</span><span class="text">Soap from Porto, linen from Guimarães.</span></div>
+      <div class="row-link"><span class="num">[03]</span><span class="title">Honest prices</span><span class="text">The rate you see is the rate you pay.</span></div>
+      <div class="row-link"><span class="num">[04]</span><span class="title">Small on purpose</span><span class="text">34 rooms means we remember your coffee.</span></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Guests</p><p class="small">4.9 / 5 — 1,200+ stays</p></div>
+      <Testimonials />
+    </div>
+  </section>
+
+  <section class="stay-cta dark-section section tight">
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap: 24px; flex-wrap:wrap;">
+      <div>
+        <p class="tag"><span class="star">★</span> Visit</p>
+        <h2 class="heading-l" style="margin-top:16px;">Come for a weekend, stay for the city. We'll keep a room warm for you.</h2>
+        <a href="/contact" class="btn light" style="margin-top:20px;">Book a stay <span class="icon-box">↗</span></a>
+      </div>
+      <img src={img("photo-1533421821268-87e42c1d70b0", 1400, 1700)} alt="Lisbon rooftops" style="width:280px; aspect-ratio:4/3; object-fit:cover;" />
+    </div>
+    <h2 class="display-mega" style="padding: 32px 24px 0;">home.</h2>
+  </section>
+</Layout>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pair-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  @media (max-width: 900px) { .about-grid, .pair-grid { grid-template-columns: 1fr; } }
+</style>

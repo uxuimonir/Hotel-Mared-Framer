@@ -1,0 +1,16 @@
+---
+const { exp } = Astro.props;
+---
+<div class="exp-card">
+  <div class="card exp-img">
+    <img src={exp.image} alt={exp.title} loading="lazy" />
+  </div>
+  <p class="offer-tag">{exp.category}</p>
+  <p class="heading-m" style="margin-top:6px;">{exp.title}</p>
+  <p class="small" style="margin-top:8px;">{exp.summary}</p>
+  <p class="small" style="margin-top:8px; opacity:0.7;">{exp.hours}</p>
+</div>
+<style>
+  .exp-card { width: 280px; flex-shrink: 0; }
+  .exp-img { aspect-ratio: 4/5; margin-bottom: 16px; }
+</style>

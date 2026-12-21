@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Not found" description="This page could not be found.">
+  <section class="section not-found">
+    <div class="wrap">
+      <p class="tag"><span class="star">★</span> Not found</p>
+      <h1 class="display-l" style="margin-top:16px;">This page took a wrong turn.</h1>
+      <p class="small" style="margin-top:16px; max-width: 420px;">The page you're looking for doesn't exist, or it moved. Try one of these instead.</p>
+      <div class="actions">
+        <a href="/" class="btn full">Back to home <span class="icon-box">↗</span></a>
+        <a href="/rooms" class="btn light full">See rooms <span class="icon-box">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found { min-height: 60vh; display: flex; align-items: center; }
+  .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; max-width: 320px; }
+</style>

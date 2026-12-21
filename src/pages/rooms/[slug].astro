@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../../components/HeroBanner.astro";
+import RoomCard from "../../components/RoomCard.astro";
+import { rooms, getRoom } from "../../data/rooms.js";
+
+export function getStaticPaths() {
+  return rooms.map((r) => ({ params: { slug: r.slug }, props: { room: r } }));
+}
+
+const { room } = Astro.props;
+const others = rooms.filter((r) => r.slug !== room.slug).slice(0, 3);
+---
+<Layout title={room.name} description={room.summary}>
+  <HeroBanner
+    image={room.detailImage}
+    alt={room.name}
+    label={room.category}
+    title={`${room.name}.`}
+    text={`${room.size} · ${room.guests} · from €${room.price}/night`}
+  />
+
+  <section class="section tight">
+    <div class="wrap room-detail-grid">
+      <div>
+        <p class="tag"><span class="star">★</span> The room</p>
+        <p class="heading-l" style="margin-top:16px;">{room.summary}</p>
+        <p class="small" style="margin-top:16px;">
+          Every room is cleaned twice a day and stocked with local soaps, slippers and filtered water.
+        </p>
+
+        <div class="facts">
+          <div><span class="small">Size</span><p>{room.size}</p></div>
+          <div><span class="small">Guests</span><p>{room.guests}</p></div>
+          <div><span class="small">Bed</span><p>{room.bed}</p></div>
+          <div><span class="small">View</span><p>{room.view}</p></div>
+        </div>
+        <p class="small" style="margin-top:24px;">{room.amenities}</p>
+
+        <div class="actions">
+          <a href="/contact" class="btn">Book this room <span class="icon-box">↗</span></a>
+          <a href="/contact" class="btn light">Ask a question <span class="icon-box">↗</span></a>
+        </div>
+      </div>
+      <div class="gallery-col">
+        {room.gallery.map((src) => <img src={src} alt="Hotel Mareld detail" loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> More rooms</p><a href="/rooms" class="small">View all ↗</a></div>
+      <div class="grid-6" style="grid-template-columns: repeat(3, 1fr);">
+        {others.map((r) => <RoomCard room={r} />)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .room-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .facts p { font-family: var(--font-display); font-size: 1.1rem; margin-top: 4px; }
+  .actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .actions .btn { flex: 1; }
+  .gallery-col { display: flex; flex-direction: column; gap: 16px; }
+  .gallery-col img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  @media (max-width: 900px) { .room-detail-grid { grid-template-columns: 1fr; } }
+</style>

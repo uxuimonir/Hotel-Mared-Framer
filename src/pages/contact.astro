@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { img } from "../data/img.js";
+---
+<Layout title="Contact" description="Rua das Flores 28, Chiado, Lisbon. Front desk 24/7.">
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="tag"><span class="star">★</span> Contact</p>
+        <h1 class="display-l" style="margin-top:16px;">Send a request.</h1>
+        <p class="small" style="margin-top:16px; max-width:420px;">Tell us your dates and we'll reply within a few hours with the best direct rate.</p>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks — we will reply within a few hours.');">
+          <div class="field-row">
+            <label>
+              <span class="small">Name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span class="small">Email</span>
+              <input type="email" name="email" required />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              <span class="small">Arrival</span>
+              <input type="date" name="arrival" />
+            </label>
+            <label>
+              <span class="small">Departure</span>
+              <input type="date" name="departure" />
+            </label>
+          </div>
+          <label>
+            <span class="small">Message</span>
+            <textarea name="message" rows="4"></textarea>
+          </label>
+          <button type="submit" class="btn full">Send request <span class="icon-box">↗</span></button>
+        </form>
+      </div>
+
+      <div class="info-col">
+        <div class="pair-grid">
+          <img src={img("photo-1616671276441-2f2c277b8bf9", 1200, 1500)} alt="Sal Restaurant interior" />
+          <img src={img("photo-1771995356602-6548d587af25", 1200, 1500)} alt="Vidro Wine Bar interior" />
+        </div>
+        <div class="info-row"><span class="small">Front Desk</span><p>+351 21 000 0280</p></div>
+        <div class="info-row"><span class="small">Email</span><p>stay@hotelmareld.com</p></div>
+        <div class="info-row"><span class="small">Address</span><p>Rua das Flores 28, 1200-195 Lisboa</p></div>
+        <div class="info-row"><span class="small">Check-in · Check-out</span><p>15:00 · 12:00</p></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .contact-form { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; }
+  input, textarea {
+    font-family: inherit; font-size: 0.9375rem;
+    background: transparent; border: 1px solid var(--line);
+    padding: 12px 14px; color: inherit; resize: vertical;
+  }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .pair-grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .info-row { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); gap: 16px; }
+  .info-row p { font-family: var(--font-display); font-weight: 500; text-align: right; }
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>

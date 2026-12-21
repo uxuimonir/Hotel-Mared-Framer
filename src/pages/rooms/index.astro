@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../../components/HeroBanner.astro";
+import RoomCard from "../../components/RoomCard.astro";
+import { rooms } from "../../data/rooms.js";
+import { services } from "../../data/content.js";
+---
+<Layout title="Rooms" description="Six room types, 24 to 56 m², all with breakfast.">
+  <HeroBanner
+    image={rooms[0].detailImage}
+    alt="Rooms at Hotel Mareld"
+    label="Rooms & Suites"
+    title="Rooms."
+    text={`Six room types — 24 to 56 m², all with breakfast`}
+  />
+
+  <section class="section tight">
+    <div class="wrap" style="max-width: 640px;">
+      <p class="tag"><span class="star">★</span> Rooms</p>
+      <p class="heading-l" style="margin-top:16px;">Every room is quiet, warm and made for slow mornings. Pick the one that fits your stay.</p>
+      <p class="small" style="margin-top:16px;">Linen sheets, local soaps and real silence. Breakfast, the rooftop pool and the hammam are included in every rate.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> All rooms</p><p class="small">{String(rooms.length).padStart(2,"0")}</p></div>
+      <div class="grid-6" style="grid-template-columns: repeat(3, 1fr);">
+        {rooms.map((r) => <RoomCard room={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> In every room</p><p class="small">Included — 06</p></div>
+      {services.map((s, i) => (
+        <div class="row-link">
+          <span class="num">[{String(i+1).padStart(2,"0")}]</span>
+          <span class="title">{s.title}</span>
+          <span class="text">{s.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="stay-cta dark-section section tight">
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap: 24px; flex-wrap:wrap;">
+      <div>
+        <p class="tag"><span class="star">★</span> Book</p>
+        <h2 class="heading-l" style="margin-top:16px;">Found your room? Book direct for the best rate and free breakfast.</h2>
+        <a href="/contact" class="btn light" style="margin-top:20px;">Book a room <span class="icon-box">↗</span></a>
+      </div>
+      <img src={rooms[3].image} alt={rooms[3].name} style="width:280px; aspect-ratio:4/3; object-fit:cover;" />
+    </div>
+    <h2 class="display-mega" style="padding: 32px 24px 0;">rest.</h2>
+  </section>
+</Layout>

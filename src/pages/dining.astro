@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroBanner from "../components/HeroBanner.astro";
+import FAQList from "../components/FAQList.astro";
+import { menu, experiences, faq } from "../data/content.js";
+import { img } from "../data/img.js";
+
+const sal = menu.filter((m) => m.venue === "Sal");
+const vidro = menu.filter((m) => m.venue === "Vidro");
+---
+<Layout title="Dining & Spa" description="Sal Restaurant, Vidro Wine Bar, Hammam & sauna, rooftop pool.">
+  <HeroBanner
+    image={img("photo-1616671276441-2f2c277b8bf9", 2400, 1600)}
+    alt="Sal Restaurant"
+    label="Dining, spa & rooftop"
+    title="Dining."
+    text="Seasonal food, natural wine, slow spa"
+  />
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Sal Restaurant</p><a href="/dining/menu" class="small">Full menu ↗</a></div>
+      <div class="menu-ticker">
+        {sal.map((d) => (
+          <div class="dish-card">
+            <img src={d.image} alt={d.name} loading="lazy" />
+            <p class="heading-m" style="margin-top:12px; font-size:1.05rem;">{d.name}</p>
+            <p class="small">{d.course} · {d.price}</p>
+          </div>
+        ))}
+      </div>
+      <div class="menu-rows" style="margin-top: 40px;">
+        {sal.map((d) => (
+          <div class="row-link">
+            <span class="title" style="font-size: 1.2rem;">{d.name}</span>
+            <span class="text">{d.note}</span>
+            <span class="num">{d.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight dark-section">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Vidro Wine Bar</p></div>
+      <div class="menu-rows">
+        {vidro.map((d) => (
+          <div class="row-link">
+            <span class="title" style="font-size: 1.2rem;">{d.name}</span>
+            <span class="text">{d.note}</span>
+            <span class="num">{d.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Experiences</p></div>
+      <div class="exp-grid">
+        {experiences.map((e) => (
+          <div class="exp-tile">
+            <img src={e.image} alt={e.title} loading="lazy" />
+            <div class="exp-text">
+              <p class="offer-tag">{e.category}</p>
+              <p class="heading-m">{e.title}</p>
+              <p class="small">{e.summary}</p>
+              <p class="small" style="opacity:0.7;">{e.hours}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap" style="max-width: 760px;">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Good to know</p></div>
+      <FAQList items={faq} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .menu-ticker { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 8px; }
+  .dish-card { width: 200px; flex-shrink: 0; }
+  .dish-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .menu-rows .row-link { justify-content: space-between; }
+  .menu-rows .text { flex: 1; }
+
+  .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .exp-tile img { width: 100%; aspect-ratio: 4/5; object-fit: cover; margin-bottom: 12px; }
+  @media (max-width: 900px) { .exp-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -1,0 +1,17 @@
+---
+const { offer } = Astro.props;
+---
+<a href={`/offers/${offer.slug}`} class="offer-card">
+  <div class="card offer-img">
+    <img src={offer.image} alt={offer.title} loading="lazy" />
+  </div>
+  <div>
+    <p class="offer-tag">{offer.tag}</p>
+    <p class="heading-m" style="margin-top:6px;">{offer.title}</p>
+    <p class="small" style="margin-top:8px;">{offer.summary}</p>
+    <div style="display:flex; justify-content:space-between; margin-top:16px;">
+      <span class="small">{offer.price}</span>
+      <span class="small">{offer.valid}</span>
+    </div>
+  </div>
+</a>

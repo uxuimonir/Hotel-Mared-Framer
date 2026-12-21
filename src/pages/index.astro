@@ -1,0 +1,177 @@
+---
+import Layout from "../layouts/Layout.astro";
+import RoomCard from "../components/RoomCard.astro";
+import ExperienceCard from "../components/ExperienceCard.astro";
+import OfferCard from "../components/OfferCard.astro";
+import FAQList from "../components/FAQList.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { rooms } from "../data/rooms.js";
+import { offers } from "../data/offers.js";
+import { experiences, services, faq } from "../data/content.js";
+import { img } from "../data/img.js";
+---
+<Layout navDark={true}>
+  <!-- Hero -->
+  <section class="hero dark-section">
+    <img class="hero-bg" src={img("photo-1758448756167-88dc934c58e4", 2400, 1600)} alt="Rooftop pool at Hotel Mareld" />
+    <div class="hero-shade"></div>
+    <div class="hero-top wrap">
+      <p class="small" style="color:rgba(244,244,242,0.7);">Chiado, Lisbon front desk 24/7</p>
+      <div class="book-widget">
+        <img src={img("photo-1523191339508-68905a77d5e7", 160, 160)} alt="" />
+        <div>
+          <p class="small" style="color:var(--text);">Book a stay</p>
+          <p class="small">Best rate when you book direct</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom wrap">
+      <div class="hero-labels">
+        <p class="small">Boutique hotel<br/>34 rooms slow stays<br/>Chiado</p>
+        <p class="small">/24<br/>1897<br/>2026</p>
+      </div>
+      <h1 class="display-mega">hotelmareld.</h1>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section tight">
+    <div class="wrap intro-grid">
+      <p class="heading-l">Shaped by an old merchant's house, we exist to give travellers quiet rooms, honest food and the calm of Lisbon's old town.</p>
+      <p class="body-m" style="color:var(--muted);">
+        Rua das Flores sits between tram lines and old tile shops, two minutes from the river. We kept the stone stairs and the original windows.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rooms preview -->
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row">
+        <p class="tag"><span class="star">★</span> Rooms & Suites</p>
+      </div>
+      <div class="grid-6" style="grid-template-columns: repeat(3, 1fr);">
+        {rooms.slice(0, 3).map((r) => <RoomCard room={r} />)}
+      </div>
+      <a href="/rooms" class="btn" style="margin-top:32px;">View all rooms <span class="icon-box">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> In every room</p><p class="small">Included — 06</p></div>
+      {services.map((s, i) => (
+        <div class="row-link">
+          <span class="num">[{String(i+1).padStart(2,"0")}]</span>
+          <span class="title">{s.title}</span>
+          <span class="text">{s.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Experiences ticker -->
+  <section class="section tight dark-section">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> In the house</p></div>
+      <div class="exp-ticker">
+        {experiences.map((e) => <ExperienceCard exp={e} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Offers</p><a href="/offers" class="small">View all offers ↗</a></div>
+      <div class="grid-6">
+        {offers.map((o) => <OfferCard offer={o} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guests / stats + testimonials -->
+  <section class="section tight dark-section">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Guests</p><p class="small">4.9 / 5 — 1,200+ stays</p></div>
+      <div class="guests-grid">
+        <div>
+          <p class="stat-number">4.9</p>
+          <p class="heading-m" style="margin-top:20px;">Out of five, from guests who came for a weekend and booked their next stay before checkout.</p>
+          <p class="small" style="margin-top:16px;">★★★★★ Tripadvisor · Google · Booking</p>
+        </div>
+        <img src={img("photo-1646974400439-321c4a9240b9", 1200, 1500)} alt="Terrace Suite interior" style="width:100%; height:100%; object-fit:cover;" />
+      </div>
+      <div style="margin-top: 40px;">
+        <Testimonials />
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="section tight">
+    <div class="wrap location-grid">
+      <div>
+        <p class="tag"><span class="star">★</span> Visit</p>
+        <p class="heading-l" style="margin-top:16px;">Rua das Flores 28, in the heart of Chiado. Trams, viewpoints and the river are all a short walk away.</p>
+        <a href="/contact" class="btn" style="margin-top:24px;">Get directions <span class="icon-box">↗</span></a>
+      </div>
+      <img src={img("photo-1533421821268-87e42c1d70b0", 1400, 1700)} alt="Lisbon streets near Hotel Mareld" class="location-img" />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section tight">
+    <div class="wrap" style="max-width: 760px;">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Good to know</p></div>
+      <FAQList items={faq} />
+    </div>
+  </section>
+
+  <!-- Stay CTA -->
+  <section class="stay-cta dark-section">
+    <div class="wrap stay-grid">
+      <div>
+        <p class="tag"><span class="star">★</span> Book</p>
+        <h2 class="heading-l" style="margin-top:16px;">Arriving is easy, leaving is hard. We mix old stone, slow food and quiet service into a stay you'll keep thinking about.</h2>
+        <a href="/contact" class="btn light" style="margin-top:24px;">Book your stay <span class="icon-box">↗</span></a>
+      </div>
+      <img src={img("photo-1778205015308-1ed324aea202", 1400, 1700)} alt="Marble Suite interior" class="stay-img" />
+    </div>
+    <h2 class="display-mega stay-word">stay.</h2>
+  </section>
+</Layout>
+
+<style>
+  .hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 16px; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.45) 0%, rgba(10,10,10,0) 35%, rgba(10,10,10,0.7) 100%); z-index: 1; }
+  .hero-top, .hero-bottom { position: relative; z-index: 2; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; padding-top: 88px; }
+  .book-widget { display: flex; align-items: center; gap: 12px; background: rgba(10,10,10,0.55); padding: 10px 16px 10px 10px; }
+  .book-widget img { width: 44px; height: 44px; object-fit: cover; }
+  .hero-labels { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .hero-bottom h1 { color: var(--text); }
+
+  .intro-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+
+  .exp-ticker { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 8px; }
+
+  .guests-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .guests-grid img { aspect-ratio: 4/5; }
+
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .location-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+  .stay-cta { padding: 100px 0 0; position: relative; overflow: hidden; }
+  .stay-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-bottom: 48px; }
+  .stay-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .stay-word { padding: 0 24px 16px; }
+
+  @media (max-width: 900px) {
+    .intro-grid, .guests-grid, .location-grid, .stay-grid { grid-template-columns: 1fr; }
+    .hero-top { padding-top: 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .book-widget { display: none; }
+  }
+</style>

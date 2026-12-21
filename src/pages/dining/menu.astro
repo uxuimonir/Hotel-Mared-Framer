@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../../components/HeroBanner.astro";
+import { menu } from "../../data/content.js";
+---
+<Layout title="Menu" description="The full menu at Sal Restaurant and Vidro Wine Bar.">
+  <HeroBanner
+    image={menu[1].image}
+    alt="Grilled octopus"
+    label="Dining"
+    title="Menu."
+    text={`${menu.length} dishes and drinks, Sal Restaurant & Vidro Wine Bar`}
+  />
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> All dishes</p><p class="small">{String(menu.length).padStart(2,"0")}</p></div>
+      <div class="grid-6" style="grid-template-columns: repeat(4, 1fr);">
+        {menu.map((d) => (
+          <div class="dish-tile">
+            <div class="card" style="aspect-ratio:4/5;"><img src={d.image} alt={d.name} loading="lazy" /></div>
+            <p class="heading-m" style="margin-top:12px; font-size:1rem;">{d.name}</p>
+            <p class="small">{d.course} · {d.venue}</p>
+            <p class="small" style="margin-top:4px;">{d.note}</p>
+            <p class="small" style="margin-top:8px; font-weight:600; color:var(--primary);">{d.price}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(2, 1fr) !important; } }
+</style>

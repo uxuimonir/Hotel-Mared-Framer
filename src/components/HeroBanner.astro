@@ -1,0 +1,20 @@
+---
+const { image, alt, label, title, text } = Astro.props;
+---
+<section class="hero-banner dark-section">
+  <img class="hb-img" src={image} alt={alt} />
+  <div class="hb-shade"></div>
+  <div class="hb-overlay wrap">
+    <p class="tag"><span class="star">★</span> {label}</p>
+    <h1 class="display-xl">{title}</h1>
+    <p class="small" style="margin-top:8px;">{text}</p>
+  </div>
+</section>
+<style>
+  .hero-banner { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+  .hb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0) 40%, rgba(10,10,10,0.65) 100%); }
+  .hb-overlay { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 2; color: var(--text); }
+  .hb-overlay .tag { color: rgba(244,244,242,0.6); }
+  .hb-overlay h1 { color: var(--text); }
+</style>

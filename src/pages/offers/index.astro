@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../../components/HeroBanner.astro";
+import OfferCard from "../../components/OfferCard.astro";
+import FAQList from "../../components/FAQList.astro";
+import { offers } from "../../data/offers.js";
+import { faq } from "../../data/content.js";
+---
+<Layout title="Offers" description="Seasonal rates and packages at Hotel Mareld.">
+  <HeroBanner
+    image={offers[0].image}
+    alt="Offers at Hotel Mareld"
+    label="Offers"
+    title="Offers."
+    text="Seasonal rates, honestly priced"
+  />
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Current offers</p><p class="small">{String(offers.length).padStart(2,"0")}</p></div>
+      <div class="grid-6">
+        {offers.map((o) => <OfferCard offer={o} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap" style="max-width: 760px;">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> Good to know</p></div>
+      <FAQList items={faq} />
+    </div>
+  </section>
+</Layout>

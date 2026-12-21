@@ -1,0 +1,28 @@
+---
+import { reviews } from "../data/content.js";
+---
+<div class="testimonials-strip">
+  {reviews.map((r) => (
+    <div class="testimonial-card">
+      <p class="stars">★★★★★ <span style="color:var(--text); opacity:0.5;">{r.rating}</span></p>
+      <p class="quote">{r.quote}</p>
+      <div class="who">
+        <img src={r.photo} alt={r.guest} loading="lazy" />
+        <div>
+          <p class="small" style="color:var(--text);">{r.guest} · {r.from}</p>
+          <p class="small">{r.stay}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .testimonials-strip {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .testimonials-strip > :global(.testimonial-card) { scroll-snap-align: start; }
+</style>

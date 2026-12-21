@@ -1,0 +1,40 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../../components/HeroBanner.astro";
+import OfferCard from "../../components/OfferCard.astro";
+import { offers } from "../../data/offers.js";
+
+export function getStaticPaths() {
+  return offers.map((o) => ({ params: { slug: o.slug }, props: { offer: o } }));
+}
+
+const { offer } = Astro.props;
+const others = offers.filter((o) => o.slug !== offer.slug).slice(0, 3);
+---
+<Layout title={offer.title} description={offer.summary}>
+  <HeroBanner
+    image={offer.image}
+    alt={offer.title}
+    label={offer.tag}
+    title={`${offer.title}.`}
+    text={`${offer.price} · Valid ${offer.valid}`}
+  />
+
+  <section class="section tight">
+    <div class="wrap" style="max-width: 640px;">
+      <p class="tag"><span class="star">★</span> About this offer</p>
+      <p class="heading-l" style="margin-top:16px;">{offer.summary}</p>
+      <p class="small" style="margin-top:16px;">Rate: {offer.price}. Valid {offer.valid}. Subject to availability, breakfast included where noted.</p>
+      <a href="/contact" class="btn" style="margin-top:24px;">Book this offer <span class="icon-box">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="tag"><span class="star">★</span> More offers</p><a href="/offers" class="small">View all ↗</a></div>
+      <div class="grid-6">
+        {others.map((o) => <OfferCard offer={o} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

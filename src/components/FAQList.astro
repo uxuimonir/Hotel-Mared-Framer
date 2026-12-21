@@ -1,0 +1,28 @@
+---
+const { items } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((item, i) => (
+    <div class="faq-item" data-open={item.open ? "true" : "false"}>
+      <button class="faq-q" data-idx={i}>
+        <span>{item.q}</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="small" style="color:inherit; opacity:0.8;">{item.a}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const items = document.querySelectorAll(".faq-list .faq-item");
+  items.forEach((item) => {
+    const btn = item.querySelector(".faq-q");
+    btn?.addEventListener("click", () => {
+      const isOpen = item.getAttribute("data-open") === "true";
+      items.forEach((it) => it.setAttribute("data-open", "false"));
+      item.setAttribute("data-open", isOpen ? "false" : "true");
+    });
+  });
+</script>
